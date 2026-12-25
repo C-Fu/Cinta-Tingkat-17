@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cinta Tingkat 17 — Episod 1: Jiran Baru (3D Web Animation)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div id="app">
+    <main class="theater">
+      <!-- Side Header (Desktop) -->
+      <aside class="side-meta" aria-label="Episode information">
+        <div class="brand-kicker">APARTMENT SERI MAWAR · LEVEL 17</div>
+        <h1 class="series-title">Cinta<br /><em>Tingkat 17</em></h1>
+        <div class="episode-badge">Episod 1 · Jiran Baru</div>
+        <p class="side-synopsis">
+          Farah, a single mother, moves into unit 17-08 with her son Danish — only to clash immediately with Hakim, the sharp-tongued architect next door in 17-09.
+        </p>
+
+        <div class="shot-card" id="shot-card">
+          <div class="shot-card-top">
+            <span class="shot-num" id="hud-shot">SHOT 01 / 14</span>
+            <span class="shot-lens" id="hud-lens">35mm · MS</span>
+          </div>
+          <div class="shot-title" id="hud-title">First Clash at 17-08</div>
+          <div class="shot-desc" id="hud-desc">Farah struggles with a heavy moving box as door 17-09 swings open forcefully.</div>
+          <div class="shot-mood-row">
+            <span class="mood-dot" id="hud-mood-dot"></span>
+            <span class="shot-mood" id="hud-mood">Petang · 5:30 PM</span>
+          </div>
+        </div>
+
+        <div class="cast-legend">
+          <div class="legend-title">Cast & Continuity</div>
+          <div class="legend-item"><span class="swatch sw-farah"></span><strong>Farah (17-08)</strong> · Dusty-pink hijab, cream blouse</div>
+          <div class="legend-item"><span class="swatch sw-hakim"></span><strong>Hakim (17-09)</strong> · Grey T-shirt, dark trousers</div>
+          <div class="legend-item"><span class="swatch sw-danish"></span><strong>Danish (6)</strong> · Light-blue tee, navy backpack</div>
+        </div>
+      </aside>
+
+      <!-- Main Cinematic Stage -->
+      <section class="stage-wrap">
+        <div class="viewport-frame aspect-9-16" id="viewport-frame">
+          <canvas id="scene-canvas"></canvas>
+
+          <!-- Subtle Film Grain & Vignette -->
+          <div class="film-vignette" aria-hidden="true"></div>
+          <div class="film-grain" aria-hidden="true"></div>
+
+          <!-- Top Compact Frame HUD -->
+          <div class="frame-top-hud" id="frame-top-hud">
+            <span class="live-pill"><span class="rec-dot" id="rec-dot"></span><span id="frame-shot-badge">EP1 · S01</span></span>
+            <span class="frame-lens-pill" id="frame-lens-badge">35mm · MS · 5:30 PM</span>
+          </div>
+
+          <!-- Subtle Flash Cut Overlay -->
+          <div class="cut-flash" id="cut-flash" aria-hidden="true"></div>
+
+          <!-- Opening Overlay -->
+          <div class="start-overlay" id="start-overlay">
+            <div class="start-kicker">MICRODRAMA · 01:00</div>
+            <h2 class="start-title">Cinta <em>Tingkat 17</em></h2>
+            <div class="start-sub">Episod 1: Jiran Baru</div>
+            <button type="button" class="play-hero-btn" id="btn-hero-play" aria-label="Play Episode 1">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+                <path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.6-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14z" />
+              </svg>
+              <span>Play Episode 1</span>
+            </button>
+          </div>
+
+          <!-- End Cliffhanger Title Card (58.0 - 60.0s) -->
+          <div class="end-card" id="end-card" aria-hidden="true">
+            <div class="end-kicker">APARTMENT SERI MAWAR</div>
+            <div class="end-title">Cinta <em>Tingkat 17</em></div>
+            <div class="end-ep">EPISOD 1: JIRAN BARU</div>
+            <div class="end-next">Bersambung…</div>
+          </div>
+
+          <!-- Subtitles -->
+          <div class="subtitle-box" id="subtitle-box" aria-live="polite">
+            <div class="subtitle-speaker" id="sub-speaker"></div>
+            <div class="subtitle-bm" id="sub-bm"></div>
+            <div class="subtitle-en" id="sub-en"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Cinema Transport Bar -->
+    <footer class="transport-bar" aria-label="Playback controls">
+      <div class="timeline-row">
+        <span class="timecode" id="time-current">00:00</span>
+        <div class="scrubber-wrap" id="scrubber-wrap" role="slider" aria-label="Episode timeline" aria-valuemin="0" aria-valuemax="60" aria-valuenow="0" tabindex="0">
+          <div class="scrubber-track">
+            <div class="scrubber-fill" id="scrubber-fill"></div>
+          </div>
+          <div class="shot-markers" id="shot-markers"></div>
+          <div class="scrubber-thumb" id="scrubber-thumb"></div>
+        </div>
+        <span class="timecode">01:00</span>
+      </div>
+
+      <div class="controls-row">
+        <div class="controls-left">
+          <button type="button" class="ctrl-btn primary" id="btn-play" title="Play / Pause (Space)" aria-label="Play or Pause">
+            <svg id="icon-play" viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+            <svg id="icon-pause" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" style="display:none"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
+          </button>
+          <button type="button" class="ctrl-btn" id="btn-restart" title="Restart (R)" aria-label="Restart">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+          </button>
+          <button type="button" class="ctrl-btn" id="btn-prev" title="Previous Shot" aria-label="Previous shot">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg>
+          </button>
+          <button type="button" class="ctrl-btn" id="btn-next" title="Next Shot" aria-label="Next shot">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M16 6h2v12h-2zM6 18l8.5-6L6 6z"/></svg>
+          </button>
+          <span class="active-shot-label" id="active-shot-label">S01 · First Clash at 17-08</span>
+        </div>
+
+        <div class="controls-right">
+          <button type="button" class="ctrl-pill active" id="btn-subtitles" title="Toggle Subtitles (S)">CC</button>
+          <button type="button" class="ctrl-pill" id="btn-voice" title="Toggle Bahasa Melayu Speech">Voice</button>
+          <button type="button" class="ctrl-pill active" id="btn-audio" title="Toggle SFX & Ambience (M)">Audio</button>
+          <button type="button" class="ctrl-pill" id="btn-aspect" title="Switch 9:16 Vertical / 16:9 Cinema">9:16</button>
+          <button type="button" class="ctrl-pill" id="btn-speed" title="Playback Speed">1×</button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
