@@ -2,6 +2,8 @@
 
 An interactive **1-minute (01:00) Three.js 3D web animation** bringing Episode 1 of the Malaysian microdrama *Cinta Tingkat 17* to life in the browser.
 
+**Live Demo:** https://c-fu.github.io/Cinta-Tingkat-17/
+
 > *"Rumah dekat, hati jauh. Kadang-kadang cinta cuma dipisahkan oleh satu dinding."*
 
 ---
